@@ -22,8 +22,6 @@ designs.
 - `docs/HARNESS.md`: how an attempt runs, the Lean server, grading, budget.
 - `docs/ANALYSIS.md`: how attempts are scored and how `data/` is produced.
 
-The papers themselves are not in this repository.
-
 ## Tools
 
 The agent always has pi's `read`, `edit` and `write` plus `lean_check`, which compiles
