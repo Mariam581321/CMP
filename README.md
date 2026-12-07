@@ -3,6 +3,9 @@
 A harness for testing which tools help a fixed Lean agent prove theorems, and how
 much its results vary from run to run.
 
+Paper: [Beyond Solve Rates: Harness Effects and Run-to-Run Variability in Agentic
+Theorem Proving](https://openreview.net/forum?id=39xo7Yz7Ed) (MATH-AI Workshop at NeurIPS 2026)
+
 Components common to theorem-proving harnesses (retrieval, scratch compilation,
 subagents and memory) are represented as tools available to a fixed baseline agent:
 the [pi](https://github.com/earendil-works/pi) coding agent with DeepSeek V4 Flash and
