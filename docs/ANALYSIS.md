@@ -30,7 +30,7 @@ and spend at cap `c` is `min(spend, c)`.
 3. `scripts/build-paper-data.py` reshapes `mined/attempts.jsonl` into the tables in
    `data/`: `attempts.csv`, `behaviour.csv`, `cells.csv`, `problems.csv`, plus an
    unreleased `provenance.csv`. Columns are documented in `data/README.md`.
-4. The figure scripts, kept with the papers outside this repository, build every figure
+4. The figure scripts, kept with the paper outside this repository, build every figure
    and table from those four tables alone.
 
 `results/` and `mined/` contain verbatim agent transcripts and are not released;

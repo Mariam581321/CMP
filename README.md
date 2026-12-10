@@ -1,10 +1,20 @@
 # Harness effects in agentic theorem proving
 
-A harness for testing which tools help a fixed Lean agent prove theorems, and how
-much its results vary from run to run.
+Mariam Baghdasaryan · University of Cambridge · Work done as an intern at G-Research
 
 Paper: [Beyond Solve Rates: Harness Effects and Run-to-Run Variability in Agentic
 Theorem Proving](https://openreview.net/forum?id=39xo7Yz7Ed) (MATH-AI Workshop at NeurIPS 2026)
+
+A harness for testing which tools help a fixed Lean agent prove theorems, and how
+much its results vary from run to run. Replicate scores differ by about two problems
+on average, but the runs disagree on six to eleven individual problems. Text search
+over Mathlib gains 8 problems over the baseline and reaches its $1 score at $0.50.
+
+![Two runs of the same design](docs/replicates.png)
+
+*Two runs of the same design: problems solved within the cap by run 1 only (up) and by
+run 2 only (down), and the score difference, run 1 minus run 2 (black line). Each panel
+reports F̄, the mean discordance over caps of at least $0.15.*
 
 Components common to theorem-proving harnesses (retrieval, scratch compilation,
 subagents and memory) are represented as tools available to a fixed baseline agent:
@@ -17,7 +27,7 @@ problem, not only by solve rate: the problems solved in only one of two runs (th
 *discordance*) measure run-to-run variability and support exact paired tests between
 designs.
 
-- `data/`: the per-attempt result tables the papers are built from, numbers only.
+- `data/`: the per-attempt result tables the paper is built from, numbers only.
   Transcripts and accepted proofs are withheld to avoid contaminating FATE-X.
 - `docs/HARNESS.md`: how an attempt runs, the Lean server, grading, budget.
 - `docs/ANALYSIS.md`: how attempts are scored and how `data/` is produced.
@@ -52,7 +62,6 @@ empty list, each of `lean-grep`, `lean-search` and `lean-snippet` alone,
 | `scripts/` | analysis pipeline, probe tests (`npm test`), audit tools |
 | `problems-fatex/` | problem lists (`safe90.txt` is the paper's set); problem files are generated, not committed |
 | `pi-agent/` | pi agent directory used by runs (retry settings) |
-| `archive/` | code of arms that were cut before the experiment, kept for reference; moved out of `runner/` and `extensions/`, so its relative imports no longer resolve and it does not run as is |
 
 ## Running
 
@@ -77,6 +86,18 @@ Prerequisites: Node 22, pi 0.80.6 (`npm i -g @earendil-works/pi-coding-agent@0.8
    one directory per problem with the pi session file and the final `problem.lean`, plus
    `results.jsonl` and `summary.json` for the run. Defaults are the paper's: $1 per
    problem, thinking `high`, 25 attempts in parallel.
+
+## Citation
+
+```bibtex
+@inproceedings{baghdasaryan2026beyond,
+  title     = {Beyond Solve Rates: Harness Effects and Run-to-Run Variability in Agentic Theorem Proving},
+  author    = {Baghdasaryan, Mariam},
+  booktitle = {The 6th Workshop on Mathematical Reasoning and AI at NeurIPS 2026},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=39xo7Yz7Ed}
+}
+```
 
 ## License
 
